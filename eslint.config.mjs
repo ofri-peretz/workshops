@@ -33,6 +33,7 @@ export default [
       'playwright-report/**',
       'reports/**',
       'console/next-env.d.ts',
+      '.claude/hooks/**', // vendored by `hookset init`; linted where they are written (burgee)
     ],
   },
   {
