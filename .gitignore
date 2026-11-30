@@ -10,3 +10,5 @@ playwright-report/
 .groups.json
 .console-code.json
 reports/
+# MCP server indexes, rebuilt per session by .claude/hooks (hookset)
+.codegraph/

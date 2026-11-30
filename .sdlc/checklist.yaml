@@ -1,0 +1,36 @@
+# The review checklist (triggerlist). Each item fires only when its trigger matches the diff, so a
+# reviewer reads the handful that apply. REVIEW.md is the hand-written rubric.
+
+# Files that judge code. A pull request changing one of these and other files together is flagged
+# by `triggerlist protect` (the pre-push hook:triggerlist).
+gates:
+  - REVIEW.md
+  - .sdlc/checklist.yaml
+  - lefthook.yml
+  - commitlint.config.mjs
+  - .claude/hooks/*.mjs
+  - scripts/scrub.mjs
+  - relay/specs/*.qnt
+  - .github/workflows/claude-code-review.yml
+
+items:
+  - id: room-admission
+    trigger:
+      paths: ["relay/core.mjs", "relay/handler.mjs", "relay/api/*", "relay/store.mjs"]
+    question: Can a phone now join, post or read a room without a valid join code, or after the presenter closed it?
+    check: npm run spec
+    sources: [relay/specs/relay.qnt]
+
+  - id: api-contract
+    trigger:
+      paths: ["relay/handler.mjs", "relay/api/*", "relay/openapi.yaml"]
+    question: Does a changed route still match relay/openapi.yaml?
+    check: npm run contract
+    sources: [relay/openapi.yaml]
+
+  - id: secrets
+    trigger:
+      pattern: '(SUPABASE_KEY|service_role|phc_|phx_|PRESENTER_TOKEN|CODE_SECRET)\s*[:=]\s*["''][^"'']+'
+    question: Does the diff commit a secret value instead of reading it from the environment?
+    check: node scripts/scrub.mjs
+    sources: [scripts/scrub.mjs]
