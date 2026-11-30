@@ -30,6 +30,7 @@ items:
 
   - id: secrets
     trigger:
+      paths: ["**"]
       pattern: '(SUPABASE_KEY|service_role|phc_|phx_|PRESENTER_TOKEN|CODE_SECRET)\s*[:=]\s*["''][^"'']+'
     question: Does the diff commit a secret value instead of reading it from the environment?
     check: node scripts/scrub.mjs
