@@ -150,7 +150,7 @@ export default [
   },
   {
     // Command-line entry points: printing to the operator's terminal is their output.
-    files: ['relay/server.mjs', 'relay/test.mjs', 'relay/rehearsal/build.mjs', 'scripts/**'],
+    files: ['relay/server.mjs', 'relay/test.mjs', 'relay/rehearsal/build.mjs', 'scripts/**', 'evals/run.mjs'],
     rules: {
       'operability/no-console-log': 'off',
       'operability/no-debug-code-in-production': 'off',
