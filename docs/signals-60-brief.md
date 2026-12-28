@@ -59,6 +59,6 @@ Count only devices, never names, so the phone page stays anonymous.
 
 ## Open decisions (defaults in bold)
 
-1. Primary follow target: **Ofri on LinkedIn**, or the Interlace OSS page.
+1. Primary follow target: **Ofri on LinkedIn**, or the Interlace page.
 2. "Talk to me": **LinkedIn message**, or a booking link (none exists yet).
 3. Ask the before/after learning question twice: **yes** (costs 1 minute).
